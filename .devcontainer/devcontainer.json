@@ -1,0 +1,41 @@
+{
+  "name": "Manim Codespace",
+
+  // Use the official Manim Community Docker image with all native dependencies pre-installed
+  "image": "manimcommunity/manim:stable",
+
+  // Add Git and Python features for development workflow
+  "features": {
+    "ghcr.io/devcontainers/features/git:1": {},
+    "ghcr.io/devcontainers/features/python:1": {
+      "version": "latest"
+    }
+  },
+
+  // VS Code customizations for Python and Jupyter development
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "ms-toolsai.jupyter"
+      ],
+      "settings": {
+        "python.defaultInterpreterPath": "/usr/local/bin/python"
+      }
+    }
+  },
+
+  // Install dependencies: if a local package exists (pyproject.toml or setup.py), install it;
+  // otherwise ensure manim is available. Also install any requirements.txt dependencies.
+  "postCreateCommand": "bash -c 'if [ -f requirements.txt ]; then pip install -r requirements.txt; fi && if [ -f pyproject.toml ] || [ -f setup.py ] || [ -f setup.cfg ]; then pip install -e . || pip install manim; else pip install manim; fi'",
+
+  // Forward port 8888 for Jupyter notebooks
+  "forwardPorts": [8888],
+
+  "portsAttributes": {
+    "8888": {
+      "label": "Jupyter",
+      "onAutoForward": "openBrowser"
+    }
+  }
+}
